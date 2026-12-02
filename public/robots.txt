@@ -1,0 +1,5 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://afrigenaistudio.afrigenai.workers.dev/sitemap.xml
+
