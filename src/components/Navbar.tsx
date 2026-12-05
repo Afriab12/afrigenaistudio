@@ -66,24 +66,24 @@ export function Navbar({ onSectionNavigate }: NavbarProps) {
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Primary">
+          <nav className="hidden xl:flex items-center gap-5" aria-label="Primary">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.href)}
-                className="text-sm font-medium text-slate-300 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded px-1 py-0.5"
+                className="text-sm font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded px-1 py-0.5"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, '#contact')}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-navy-950 hover:bg-emerald-600 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-navy-950 hover:bg-emerald-600 hover:text-white transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
             >
               Discuss Your Project
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -92,7 +92,7 @@ export function Navbar({ onSectionNavigate }: NavbarProps) {
 
           <button
             type="button"
-            className="lg:hidden inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="xl:hidden inline-flex items-center justify-center rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -110,7 +110,7 @@ export function Navbar({ onSectionNavigate }: NavbarProps) {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="lg:hidden border-t border-white/10 bg-navy-950 px-4 pb-5 pt-3"
+          className="xl:hidden border-t border-white/10 bg-navy-950 px-4 pb-5 pt-3"
         >
           <nav className="flex flex-col space-y-1" aria-label="Mobile">
             {navItems.map((item) => (

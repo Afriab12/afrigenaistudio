@@ -11,11 +11,39 @@ permissions:
 
 concurrency:
   group: afrigenaistudio-production
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  verify:
+    name: Verify (Test, Typecheck, Build)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run automated test suite
+        run: node --test tests/*.test.ts
+
+      - name: Run TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run production build
+        run: npm run build
+
   deploy:
-    name: Build and Deploy
+    name: Deploy to Cloudflare Workers
+    needs: verify
+    environment: production
     runs-on: ubuntu-latest
 
     steps:

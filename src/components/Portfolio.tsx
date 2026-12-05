@@ -1,19 +1,26 @@
 import { useState } from 'react';
 import {
   AlertCircle,
+  ArrowRight,
   Building2,
   Car,
   CheckCircle2,
+  Cpu,
   ExternalLink,
   GitBranch,
   LayoutDashboard,
   MapPin,
   Package,
   Search,
+  Server,
   Shield,
   Truck,
 } from 'lucide-react';
-import { propVendorCaseStudy, zaventraCaseStudy } from '../data/content';
+import {
+  afriGenStudioCaseStudy,
+  propVendorCaseStudy,
+  zaventraCaseStudy,
+} from '../data/content';
 
 type ZaventraTab = 'tracking' | 'operations' | 'dispatch';
 
@@ -50,6 +57,9 @@ export function Portfolio() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-400">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     {propVendorCaseStudy.classification}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-mono text-slate-200">
+                    Status: {propVendorCaseStudy.status}
                   </span>
                 </div>
                 <h3 className="mt-2.5 font-display text-2xl font-bold text-white">
@@ -115,6 +125,22 @@ export function Portfolio() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
+                    Technical Capabilities
+                  </h4>
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {propVendorCaseStudy.technicalCapabilities.map((tech) => (
+                      <span
+                        key={tech}
+                        className="inline-flex items-center rounded-md border border-border-subtle bg-surface-light px-2.5 py-1 text-xs font-medium text-navy-900"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -232,6 +258,9 @@ export function Portfolio() {
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 px-3 py-1 text-xs font-semibold text-amber-300">
                     {zaventraCaseStudy.classification}
                   </span>
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-mono text-slate-200">
+                    Status: {zaventraCaseStudy.status}
+                  </span>
                 </div>
                 <h3 className="mt-2.5 font-display text-2xl font-bold text-white">
                   {zaventraCaseStudy.name}
@@ -298,11 +327,36 @@ export function Portfolio() {
                 <div className="lg:col-span-5 space-y-4">
                   <div>
                     <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
-                      Demonstration Scope
+                      Business Problem Addressed
                     </h4>
-                    <p className="mt-2 text-sm sm:text-base text-navy-900 leading-relaxed">
-                      {zaventraCaseStudy.overview}
+                    <p className="mt-1.5 text-sm text-slate-secondary leading-relaxed">
+                      {zaventraCaseStudy.businessProblem}
                     </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
+                      Solution Developed
+                    </h4>
+                    <p className="mt-1.5 text-sm text-navy-900 leading-relaxed">
+                      {zaventraCaseStudy.solutionDeveloped}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
+                      Technical Capabilities
+                    </h4>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {zaventraCaseStudy.technicalCapabilities.map((tech) => (
+                        <span
+                          key={tech}
+                          className="inline-flex items-center rounded-md border border-border-subtle bg-surface-light px-2.5 py-1 text-xs font-medium text-navy-900"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
 
                   {/* Explicit Simulated Data Disclosure */}
@@ -451,6 +505,127 @@ export function Portfolio() {
                       </div>
                     </div>
                   )}
+                </div>
+              </div>
+            </div>
+          </article>
+
+          {/* CASE STUDY 3: AFRIGEN AI STUDIO */}
+          <article className="rounded-2xl border border-border-subtle bg-white shadow-sm overflow-hidden">
+            <div className="border-b border-border-subtle bg-navy-950 px-6 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    {afriGenStudioCaseStudy.classification}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-mono text-slate-200">
+                    Status: {afriGenStudioCaseStudy.status}
+                  </span>
+                </div>
+                <h3 className="mt-2.5 font-display text-2xl font-bold text-white">
+                  {afriGenStudioCaseStudy.name}
+                </h3>
+                <p className="mt-0.5 text-xs sm:text-sm text-slate-300">
+                  {afriGenStudioCaseStudy.category}
+                </p>
+              </div>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-navy-950 hover:bg-emerald-600 hover:text-white transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
+              >
+                Start a Project
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 space-y-6">
+                <div>
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
+                    Business Problem Addressed
+                  </h4>
+                  <p className="mt-2 text-sm text-slate-secondary leading-relaxed">
+                    {afriGenStudioCaseStudy.businessProblem}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
+                    Solution Developed
+                  </h4>
+                  <p className="mt-2 text-sm sm:text-base text-navy-900 leading-relaxed">
+                    {afriGenStudioCaseStudy.solutionDeveloped}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-secondary">
+                    Technical Capabilities
+                  </h4>
+                  <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {afriGenStudioCaseStudy.technicalCapabilities.map((cap) => (
+                      <li
+                        key={cap}
+                        className="flex items-start gap-2 text-sm text-navy-900"
+                      >
+                        <CheckCircle2
+                          className="h-4 w-4 text-emerald-500 mt-0.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-xl border border-border-subtle bg-surface-light p-5 space-y-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-950 text-emerald-400">
+                    <Cpu className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-navy-950">
+                      Studio Engineering Delivery
+                    </p>
+                    <p className="font-mono text-[11px] text-slate-secondary">
+                      Backend &bull; AI &bull; Full-Stack
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2.5">
+                  {[
+                    {
+                      label: 'Backend & API Architecture',
+                      detail: 'FastAPI, Django, Flask & Node.js REST services',
+                    },
+                    {
+                      label: 'AI & RAG Automation',
+                      detail: 'LangChain, LLM integration & vector retrieval',
+                    },
+                    {
+                      label: 'Data & Edge Deployment',
+                      detail: 'PostgreSQL, MySQL & Cloudflare Workers',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-lg border border-border-subtle bg-white p-3.5 flex items-start gap-3"
+                    >
+                      <Server className="h-4 w-4 text-emerald-600 mt-0.5 shrink-0" aria-hidden="true" />
+                      <div>
+                        <p className="text-xs font-semibold text-navy-950">
+                          {item.label}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-slate-secondary">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

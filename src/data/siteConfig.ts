@@ -6,18 +6,22 @@ export interface SocialLink {
 export const siteConfig = {
   companyName: 'AfriGen AI Studio',
   tagline: 'We Build Software That Moves Businesses Forward.',
-  workerUrl: 'https://afrigenaistudio.afriabglobalventures.workers.dev/',
+  workerUrl: 'https://afrigenaistudio.afrigenai.workers.dev/',
   founder: {
-    name: 'Abdullahi AbdulRaheem Akanbi',
-    title: 'Founder & AI Software Solutions Developer',
+    name: 'Abdullahi Abdulraheem',
+    title: 'Founder & AI Backend Engineer | Full-Stack Developer',
+    organization: 'AfriGen AI Studio',
     country: 'Nigeria',
     photoUrl: '/founder.jpg',
     linkedinUrl: 'https://www.linkedin.com/in/abdullahi-abdulraheem-689ba4447',
+    githubUrl: 'https://github.com/Afriab12',
+    positioning:
+      'I build scalable backend systems, AI-powered applications, intelligent automation workflows and custom software solutions that help businesses solve operational problems and improve efficiency.',
     expertiseTags: [
-      'Custom Software Development',
-      'Business Systems & Architecture',
-      'AI Workflow Integration',
-      'SaaS Product Engineering',
+      'AI Backend Engineering',
+      'Full-Stack Development',
+      'LLM & RAG Pipelines',
+      'Business Automation Systems',
     ],
   },
   contact: {

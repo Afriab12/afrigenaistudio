@@ -1,6 +1,9 @@
 ﻿# Dependencies
 node_modules/
 
+# Private credentials originals (never commit or publish to public assets)
+private-assets/
+
 # Production build
 dist/
 
